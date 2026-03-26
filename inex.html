@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Fashion | Futuristic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Montserrat',sans-serif; background:#0a0a0a; color:#fff; overflow-x:hidden; }
+
+/* Navigation */
+nav { position:fixed; top:0; width:100%; display:flex; justify-content:flex-end; padding:15px 50px; z-index:1000; background:rgba(10,10,10,0.7); }
+nav a { margin-left:30px; text-decoration:none; color:#fff; font-weight:500; transition:0.3s; }
+nav a:hover { color:#00ffff; }
+
+/* Hero Section */
+.hero { height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative; overflow:hidden; }
+.hero video { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; opacity:0.6; }
+.hero h1 { font-size:6rem; font-weight:700; background:linear-gradient(90deg,#ff00ff,#00ffff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:glow 2s ease-in-out infinite alternate; margin-bottom:20px;}
+.hero p { font-size:2rem; color:#aaa; }
+.hero button { padding:15px 30px; margin-top:30px; border:none; border-radius:10px; background:linear-gradient(90deg,#ff00ff,#00ffff); color:#fff; font-size:1.2rem; cursor:pointer; transition:0.3s;}
+.hero button:hover { transform:scale(1.05);}
+@keyframes glow {0% {text-shadow:0 0 10px #ff00ff,0 0 20px #00ffff;} 100% {text-shadow:0 0 40px #ff00ff,0 0 60px #00ffff;}}
+
+/* Portfolio Section */
+.portfolio { padding:100px 50px; background:#111; }
+.portfolio h2 { text-align:center; font-size:3rem; margin-bottom:40px; color:#00ffff; }
+.filters { text-align:center; margin-bottom:20px; }
+.filters button { padding:10px 20px; margin:5px; border:none; border-radius:10px; background:#1c1c1c; color:#fff; cursor:pointer; transition:0.3s;}
+.filters button.active, .filters button:hover { background:linear-gradient(90deg,#ff00ff,#00ffff); color:#fff; }
+
+/* Portfolio Grid */
+.slider-container { display:grid; grid-template-columns:repeat(5, 1fr); gap:20px; padding-bottom:20px; }
+.portfolio-item { position:relative; cursor:pointer; overflow:hidden; border-radius:20px; height:300px; transition:transform 0.5s ease; }
+.portfolio-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+.portfolio-item:hover img { transform:scale(1.15) rotateY(10deg) rotateX(5deg); }
+.portfolio-item::after { content: attr(data-title); position:absolute; bottom:0; left:0; width:100%; padding:20px; color:#fff; background:linear-gradient(0deg, rgba(0,0,0,0.8), transparent); font-weight:700; font-size:1.2rem; opacity:0; transition:opacity 0.3s ease;}
+.portfolio-item:hover::after { opacity:1; }
+
+/* Lightbox modal */
+#lightbox { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center; z-index:2000;}
+#lightbox img { max-width:90%; max-height:80%; border-radius:20px; }
+#lightbox span { position:absolute; top:20px; right:40px; font-size:3rem; cursor:pointer; color:#fff; }
+
+/* About Section */
+.about { padding:100px 50px; background:#0a0a0a; text-align:center; }
+.about h2 { font-size:3.5rem; margin-bottom:20px; color:#ff00ff; }
+.about p { max-width:900px; margin:0 auto; color:#aaa; line-height:1.8; font-size:1.2rem; }
+
+/* Contact Section */
+.contact { padding:100px 50px; background:#111; text-align:center; }
+.contact h2 { font-size:3rem; margin-bottom:20px; color:#00ffff; }
+.contact p { margin-bottom:15px; font-size:1.2rem; color:#aaa; }
+.contact a { color:#ff00ff; text-decoration:none; margin-left:10px; }
+.contact a:hover { color:#00ffff; }
+.contact form { max-width:500px; margin:20px auto 0 auto; display:flex; flex-direction:column; gap:20px; }
+.contact input, .contact textarea { padding:15px; border:none; border-radius:10px; background:#1c1c1c; color:#fff; font-size:1rem; }
+.contact button { padding:15px; border:none; border-radius:10px; background:linear-gradient(90deg,#ff00ff,#00ffff); color:#fff; font-size:1.2rem; cursor:pointer; transition:0.3s; }
+.contact button:hover { transform: scale(1.05); }
+
+/* Footer */
+footer { padding:30px; text-align:center; background:#0a0a0a; color:#666; }
+
+/* Scroll behavior */
+html { scroll-behavior:smooth; }
+
+/* Responsive Grid */
+@media (max-width:1024px){
+  .slider-container { grid-template-columns:repeat(3, 1fr); }
+  .portfolio-item { height:280px; }
+}
+
+@media (max-width:768px){
+  .slider-container { grid-template-columns:1fr; }
+  .portfolio-item { height:250px; }
+  .hero h1 { font-size:3rem; }
+  .hero p { font-size:1.2rem; }
+  .hero button { padding:10px 20px; font-size:1rem; }
+  nav { justify-content:center; padding:10px 20px; }
+  nav a { margin-left:15px; font-size:0.9rem; }
+  .about, .contact { padding:50px 20px; }
+  .about h2, .contact h2 { font-size:2rem; }
+  .about p, .contact p { font-size:1rem; }
+  .contact input, .contact textarea { font-size:0.9rem; padding:10px; }
+  .contact button { font-size:1rem; padding:10px 15px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <video autoplay muted loop>
+    <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+  </video>
+  <h1>Nd Stitches</h1>
+  <p>Where Futuristic Design Meets Timeless Elegance</p>
+  <button onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});">View Collection</button>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio" id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="couture">Couture</button>
+    <button data-filter="streetwear">Streetwear</button>
+    <button data-filter="minimalist">Minimalist</button>
+  </div>
+  <div class="slider-container">
+    <div class="portfolio-item" data-title="Avant-Garde Couture" data-category="couture">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477806/Screenshot_20260325-225929_uxaplu.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Minimalist Chic" data-category="minimalist">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477806/Screenshot_20260325-225937_gqddjw.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Street Fashion Vision" data-category="streetwear">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477803/Screenshot_20260325-225910_bsyjbk.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Futuristic Couture" data-category="couture">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477804/Screenshot_20260325-225925_xwb03r.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Minimalist Chic" data-category="minimalist">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477805/Screenshot_20260325-225933_c0skaf.jpg" alt="">
+    </div>
+     <div class="portfolio-item" data-title="Urban Chic" data-category="streetwear">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477804/Screenshot_20260325-225921_xhbgpi.jpg" alt="">
+    </div>
+     <div class="portfolio-item" data-title="Urban Chic" data-category="streetwear">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477803/Screenshot_20260325-225943_llrp40.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Minimalist Chic" data-category="minimalist">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477803/Screenshot_20260325-225914_d4khzs.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Futuristic Couture" data-category="couture">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477802/Screenshot_20260325-225907_lm3c6x.jpg" alt="">
+    </div>
+     <div class="portfolio-item" data-title="Urban Chic" data-category="streetwear">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477802/Screenshot_20260325-225846_bjf2qm.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Futuristic Couture" data-category="couture">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477805/Screenshot_20260325-225931_wgjj1z.jpg" alt="">
+    </div>
+    <div class="portfolio-item" data-title="Minimalist Ensemble" data-category="minimalist">
+      <img src="https://res.cloudinary.com/dxyvq3t4c/image/upload/v1774477802/Screenshot_20260325-225905_tk6ikk.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div id="lightbox"><span onclick="closeLightbox()">&times;</span><img src="" alt=""></div>
+
+<!-- About Section -->
+<section class="about" id="about">
+  <h2>About the Designer</h2>
+  <p>Ndubisi is a visionary fashion designer who blends futuristic innovation with timeless elegance,
+    crafting pieces that don’t just clothe the body but tell a story, spark imagination, and inspire
+    individuality. With a keen eye for detail and an intuitive sense of color, texture, and form,
+    Ndubisi pushes the boundaries of modern fashion, transforming traditional silhouettes into bold, avant-garde creations.
+    Every collection is a journey, from the minimalist elegance of everyday wear to the extravagant allure of couture,
+    designed to captivate the senses and leave a lasting impression. Ndubisi’s work is a celebration of creativity,
+    sustainability, and self-expression, merging artistry with functionality, and making each piece not only wearable but memorable.
+    Passionate about empowering the next generation of fashion enthusiasts, Ndubisi also integrates digital innovation and 
+    futuristic materials, making each design a statement of modern luxury. In a world where fashion evolves every day, 
+    Ndubisi remains at the forefront, shaping trends while staying true to a personal vision of sophistication, boldness, and authenticity..</p>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:ndubest944@gmail.com">ndubest944@gmail.com</a></p>
+  <p>WhatsApp: <a href="https://wa.me/2349046468510?text=Hello!%20I'm%20interested%20in%20your%20fashion%20designs%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank">09046468510</a></p>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2026 Golden Fashion. All rights reserved.
+</footer>
+
+<script>
+// Portfolio filtering
+const filterButtons = document.querySelectorAll('.filters button');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    portfolioItems.forEach(item => {
+      if(filter==='all'||item.dataset.category===filter){ item.style.display='block'; }
+      else{ item.style.display='none'; }
+    });
+  });
+});
+
+// Lightbox functionality
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+portfolioItems.forEach(item => {
+  item.addEventListener('click', () => {
+    lightbox.style.display='flex';
+    lightboxImg.src = item.querySelector('img').src;
+  });
+});
+
+function closeLightbox(){ lightbox.style.display='none'; }
+</script>
+</body>
+</html>
